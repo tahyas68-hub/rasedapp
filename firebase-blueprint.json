@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user account",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "password_hash": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string" },
+        "branch_id": { "type": "string" },
+        "is_active": { "type": "boolean" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "role"]
+    },
+    "Branch": {
+      "title": "Branch",
+      "description": "Delivery branch office",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "governorate": { "type": "string" },
+        "city": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "manager_id": { "type": "string" },
+        "is_active": { "type": "boolean" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "governorate", "city"]
+    },
+    "Merchant": {
+      "title": "Merchant",
+      "description": "Business partner sending orders",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "contact": { "type": "string" },
+        "phone": { "type": "string" },
+        "ordersCount": { "type": "number" },
+        "balance": { "type": "number" },
+        "status": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Delivery driver",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "branch_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Delivery request",
+      "type": "object",
+      "properties": {
+        "customer": { "type": "string" },
+        "phone": { "type": "string" },
+        "region": { "type": "string" },
+        "merchant": { "type": "string" },
+        "driver_name": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customer", "phone", "amount"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "System notification",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "is_read": { "type": "boolean" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles" },
+    "/branches/{branchId}": { "schema": "Branch", "description": "Branch locations" },
+    "/merchants/{merchantId}": { "schema": "Merchant", "description": "Merchant accounts" },
+    "/drivers/{driverId}": { "schema": "Driver", "description": "Delivery drivers" },
+    "/orders/{orderId}": { "schema": "Order", "description": "Customer orders" },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "System alerts" }
+  }
+}
